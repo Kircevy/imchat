@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wgz.flag.mapper.FriendRequestMapper">
+    
+    <insert id="insert" parameterType="com.wgz.flag.entity.FriendRequest">
+        INSERT INTO friend_request (from_user_id, to_user_id, remark, status)
+        VALUES (#{fromUserId}, #{toUserId}, #{remark}, 0)
+    </insert>
+    
+    <resultMap id="FriendRequestMap" type="com.wgz.flag.entity.FriendRequest">
+        <id column="id" property="id"/>
+        <result column="from_user_id" property="fromUserId"/>
+        <result column="to_user_id" property="toUserId"/>
+        <result column="remark" property="remark"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+    
+    <select id="selectByToUserId" resultMap="FriendRequestMap">
+        SELECT id, from_user_id, to_user_id, remark, status, 
+               create_time, update_time 
+        FROM friend_request 
+        WHERE to_user_id = #{toUserId} AND status = 0
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectById" resultMap="FriendRequestMap">
+        SELECT id, from_user_id, to_user_id, remark, status, 
+               create_time, update_time 
+        FROM friend_request 
+        WHERE id = #{id}
+    </select>
+    
+    <update id="updateStatus">
+        UPDATE friend_request 
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+</mapper> 

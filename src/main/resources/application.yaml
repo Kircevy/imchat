@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: Flag_backend
+  port: 8080
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/flag_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 323497
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: classpath:db/schema.sql
+#      data-locations: classpath:db/data.sql
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.wgz.flag.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 文件上传路径配置
+file:
+  upload:
+    # 基础上传路径，使用项目根目录下的uploads文件夹
+    path: D:/javaDevelop/imchat/uploads/
+    # 头像上传专用路径
+    avatar-path: D:/javaDevelop/imchat/uploads/avatar/
+
+# JWT配置
+jwt:
+  secret: your-secret-key
+  expiration: 86400000  # 24小时
+
+# 跨域配置
+cors:
+  allowed-origins:
+    - http://localhost:8081
+    - http://localhost:8082
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - "*"
+  allow-credentials: true
+  max-age: 3600
